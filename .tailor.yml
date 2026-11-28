@@ -221,7 +221,7 @@ swatches:
     alteration: first-fit
 
   - path: CODE_OF_CONDUCT.md
-    alteration: never
+    alteration: first-fit
 
   - path: CONTRIBUTING.md
     alteration: first-fit

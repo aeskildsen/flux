@@ -24,6 +24,19 @@ With Nix, `flake.nix` gives a shell with Node, pnpm, `just`, `actionlint` and `g
 
 The shell does not have sclang, Chromium or podman. Install sclang and podman (or Docker) on your machine. With the dev shell, run the browser tests in the container (see [Tests](#tests)). The container has the exact browser and system libraries that the tests need.
 
+### Just recipes
+
+The `just` recipes are the same in all repositories of the Flux stack. Run `just --list` to see them all.
+
+| Recipe                 | What it runs in Flux                                                                   |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| `just check`           | The fast check: the server tests (`pnpm vitest run --project server`)                  |
+| `just test`            | The CI test job: `pnpm test:container`                                                 |
+| `just lint`            | actionlint, `pnpm lint` and `pnpm check`. `just lint correct` runs `pnpm format` first |
+| `just build`           | `pnpm build`                                                                           |
+| `just release <x.y.z>` | Makes the annotated tag `v<x.y.z>`                                                     |
+| `just status`          | The status of the stack (see [The status of the stack](#the-status-of-the-stack))      |
+
 ## Run the dev server
 
 ```sh
@@ -54,10 +67,10 @@ The engine is [flux-engine](https://github.com/aeskildsen/flux-engine): SuperSon
 - `scripts/engine.ts` copies the engine into `static/flux-engine/` (not in git). `pnpm dev` and `pnpm build` run it first.
 - The SynthDef compile puts the package's SuperCollider classes on the sclang class path, so that SynthDefs can use the flux-engine UGens. sclang then uses a configuration with only its class library, the JSONlib quark and the package classes; installed extensions are not compiled.
 
-To use a local flux-engine build instead, set `FLUX_ENGINE_DIR` to an unpacked engine package, a folder with `dist/` and `classes/`:
+To use a local flux-engine build instead, set `FLUX_ENGINE_DIR` to an unpacked engine package, a folder with `dist/` and `classes/`. `<flux-engine>` is the folder of your flux-engine checkout:
 
 ```sh
-FLUX_ENGINE_DIR=/somwhere-on-your-computer/flux-engine/build/package/latest pnpm dev
+FLUX_ENGINE_DIR=<flux-engine>/build/package/latest pnpm dev
 ```
 
 After a new local engine build, start `pnpm dev` again; it copies the engine at start.
