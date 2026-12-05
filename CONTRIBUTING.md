@@ -6,8 +6,15 @@ Contributions are welcome and appreciated.
 - **Submit pull requests** to fix bugs or add new features
 - Commit messages must conform to the [Conventional Commits](https://www.conventionalcommits.org/) specification
 - **Improve documentation** directly via pull requests
+- All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md)
 - Security issues must be reported privately; see [SECURITY.md](SECURITY.md)
 - By contributing, you confirm that you have the right to license your contribution under the project [licence](LICENSE)
+
+## Pull requests
+
+- Run `just lint` and `just test` before you open a pull request. `DEVELOPING.md` tells you how to set them up.
+- A change that users can see adds a line under `## [Unreleased]` in `CHANGELOG.md`.
+- `docs/DSL-spec.md` is the specification of the Flux DSL, and `docs/DSL-truthtables.md` is its reference for the implementation. A change of the language changes both files in the same pull request, and they must agree. Write the tests of a language change first.
 
 ## AI-assisted contributions
 

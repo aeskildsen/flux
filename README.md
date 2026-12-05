@@ -15,28 +15,15 @@ Boot the engine first (browser autoplay policy requires a user interaction), the
 - A DSL for describing musical patterns and loops, interpreted in the browser
 - Sends OSC messages to scsynth running in a Web Audio AudioWorklet
 - Plays its own synth definitions, written for Flux
-- Language spec: [`docs/DSL-spec.md`](docs/DSL-spec.md) — subject to change
 
-## Stack
+## Documentation
 
-- [SvelteKit](https://kit.svelte.dev) + Svelte 5 (runes)
-- [Monaco Editor](https://microsoft.github.io/monaco-editor/) with a custom Flux language mode
-- [flux-engine](https://github.com/aeskildsen/flux-engine): [SuperSonic](https://github.com/samaaron/supersonic) with extra UGens (for example `IsoWoodbar`), served by Flux itself from the same origin, not from a CDN (AGPL-3.0-or-later)
-  - Svelte bindings for SuperSonic in `src/lib/supersonic/`
-- Flux-authored synthdefs in `synthdefs/*.scd`, compiled to `static/compiled_synthdefs/`
+- [`docs/get-started.md`](docs/get-started.md): a first session with Flux
+- [`docs/DSL-spec.md`](docs/DSL-spec.md): the language specification (subject to change)
+- [`CHANGELOG.md`](CHANGELOG.md): the changes in each version
+- [`DEVELOPING.md`](DEVELOPING.md): the stack, the prerequisites, the dev server, the engine and SynthDef setup, the tests, the CI container and the build
 
-## Developing
-
-```sh
-pnpm install
-pnpm dev
-```
-
-Open `http://localhost:5173`, click **boot engine**, write some Flux code, then press **Ctrl+Enter**. The SynthDefs need sclang to compile.
-
-See [`DEVELOPING.md`](DEVELOPING.md) for the prerequisites, the engine and SynthDef setup, the tests, the CI container and the build.
-
-## License
+## Licence
 
 Flux is licensed under the GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later). See `LICENSE`.
 
