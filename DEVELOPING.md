@@ -2,6 +2,13 @@
 
 This document tells you how to set up, run, test and build Flux on your own machine.
 
+## Stack
+
+- [SvelteKit](https://kit.svelte.dev) and Svelte 5 (runes)
+- [Monaco Editor](https://microsoft.github.io/monaco-editor/) with a custom Flux language mode
+- [flux-engine](https://github.com/aeskildsen/flux-engine): [SuperSonic](https://github.com/samaaron/supersonic) with extra UGens (for example `IsoWoodbar`), served by Flux itself from the same origin, not from a CDN (AGPL-3.0-or-later). The Svelte bindings for SuperSonic are in `src/lib/supersonic/` (see [The engine](#the-engine)).
+- Flux's own SynthDefs in `synthdefs/*.scd`, compiled to `static/compiled_synthdefs/` (see [SynthDefs](#synthdefs))
+
 ## Prerequisites
 
 | Tool                                                  | Version                                                                                                      | Used for                         |
@@ -34,7 +41,7 @@ The `just` recipes are the same in all repositories of the Flux stack. Run `just
 | `just test`            | The CI test job: `pnpm test:container`                                                 |
 | `just lint`            | actionlint, `pnpm lint` and `pnpm check`. `just lint correct` runs `pnpm format` first |
 | `just build`           | `pnpm build`                                                                           |
-| `just release <x.y.z>` | Makes the annotated tag `v<x.y.z>`                                                     |
+| `just release <x.y.z>` | Makes the annotated tag `v<x.y.z>` (see [CI and deploy](#ci-and-deploy))               |
 | `just status`          | The status of the stack (see [The status of the stack](#the-status-of-the-stack))      |
 
 ## Run the dev server
@@ -177,4 +184,4 @@ Pull requests merge as a squash, and the squash commit gets the pull request tit
 2. **build** runs on an `ubuntu-24.04` runner, not in a container. The runner release is pinned, because the SynthDefs are compiled with the sclang from its apt archive. This job compiles the SynthDefs and builds the app.
 3. **deploy** publishes the build to GitHub Pages. It runs only for `main`, so in a pull request it shows as skipped.
 
-Every push to `main` deploys. A `v0.x.y` git tag marks a milestone only; set the same version in `package.json` before you tag.
+Every push to `main` deploys. A `v0.x.y` git tag marks a milestone only. Before you tag, set the same version in `package.json`, move the lines of `## [Unreleased]` in `CHANGELOG.md` to a new section `## [<x.y.z>] - <date>` with its link at the end of the file, and merge this change. `just release <x.y.z>` then makes the tag on `main`. It stops when `package.json` has another version or `CHANGELOG.md` has no section for the version.
