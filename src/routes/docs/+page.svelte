@@ -112,27 +112,27 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr><td><code>note</code></td><td>Polyphonic pitched events — new synth per event</td></tr
-					>
-					<tr
-						><td><code>mono</code></td><td
-							>Monophonic — single persistent node, pitch updated via .set</td
-						></tr
-					>
-					<tr
-						><td><code>sample</code></td><td
-							>Buffer playback by name — per-event buffer selection</td
-						></tr
-					>
-					<tr
-						><td><code>slice</code></td><td>Beat-sliced buffer playback — integer slice indices</td
-						></tr
-					>
-					<tr
-						><td><code>cloud</code></td><td
-							>Granular synthesis — persistent node, modulated via .set</td
-						></tr
-					>
+					<tr>
+						<td><code>note</code></td><td>Polyphonic pitched events — new synth per event</td>
+					</tr>
+					<tr>
+						<td><code>mono</code></td><td>
+							Monophonic — single persistent node, pitch updated via .set
+						</td>
+					</tr>
+					<tr>
+						<td><code>sample</code></td><td>
+							Buffer playback by name — per-event buffer selection
+						</td>
+					</tr>
+					<tr>
+						<td><code>slice</code></td><td>Beat-sliced buffer playback — integer slice indices</td>
+					</tr>
+					<tr>
+						<td><code>cloud</code></td><td>
+							Granular synthesis — persistent node, modulated via .set
+						</td>
+					</tr>
 				</tbody>
 			</table>
 
@@ -146,24 +146,23 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr
-						><td><code>min rand max</code></td><td>Uniform random</td><td><code>0rand4</code></td
-						></tr
-					>
-					<tr
-						><td><code>min ~ max</code></td><td>Uniform random (shorthand)</td><td
-							><code>0~4</code></td
-						></tr
-					>
-					<tr
-						><td><code>mean gauss sdev</code></td><td>Gaussian</td><td><code>0gauss4</code></td></tr
-					>
+					<tr>
+						<td><code>min rand max</code></td><td>Uniform random</td><td><code>0rand4</code></td>
+					</tr>
+					<tr>
+						<td><code>min ~ max</code></td><td>Uniform random (shorthand)</td><td>
+							<code>0~4</code>
+						</td>
+					</tr>
+					<tr>
+						<td><code>mean gauss sdev</code></td><td>Gaussian</td><td><code>0gauss4</code></td>
+					</tr>
 					<tr><td><code>min exp max</code></td><td>Exponential</td><td><code>1exp7</code></td></tr>
-					<tr
-						><td><code>min brown max m step</code></td><td>Brownian walk</td><td
-							><code>0brown10m2</code></td
-						></tr
-					>
+					<tr>
+						<td><code>min brown max m step</code></td><td>Brownian walk</td><td>
+							<code>0brown10m2</code>
+						</td>
+					</tr>
 				</tbody>
 			</table>
 
@@ -177,31 +176,31 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr
-						><td><code>start step size x len</code></td><td>Arithmetic series</td><td
-							><code>0step2x4</code></td
-						></tr
-					>
-					<tr
-						><td><code>start mul factor x len</code></td><td>Geometric series</td><td
-							><code>1mul2x4</code></td
-						></tr
-					>
-					<tr
-						><td><code>first lin last x len</code></td><td>Linear interpolation</td><td
-							><code>2lin7x8</code></td
-						></tr
-					>
-					<tr
-						><td><code>first geom last x len</code></td><td>Geometric interpolation</td><td
-							><code>2geom7x8</code></td
-						></tr
-					>
-					<tr
-						><td><code>utf8&#123;word&#125;</code></td><td>UTF-8 bytes, cycling</td><td
-							><code>utf8&#123;coffee&#125; % 14</code></td
-						></tr
-					>
+					<tr>
+						<td><code>start step size x len</code></td><td>Arithmetic series</td><td>
+							<code>0step2x4</code>
+						</td>
+					</tr>
+					<tr>
+						<td><code>start mul factor x len</code></td><td>Geometric series</td><td>
+							<code>1mul2x4</code>
+						</td>
+					</tr>
+					<tr>
+						<td><code>first lin last x len</code></td><td>Linear interpolation</td><td>
+							<code>2lin7x8</code>
+						</td>
+					</tr>
+					<tr>
+						<td><code>first geom last x len</code></td><td>Geometric interpolation</td><td>
+							<code>2geom7x8</code>
+						</td>
+					</tr>
+					<tr>
+						<td><code>utf8&#123;word&#125;</code></td><td>UTF-8 bytes, cycling</td><td>
+							<code>utf8&#123;coffee&#125; % 14</code>
+						</td>
+					</tr>
 				</tbody>
 			</table>
 		</main>
