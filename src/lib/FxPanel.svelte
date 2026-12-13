@@ -153,9 +153,9 @@
 									oninput={(e) =>
 										handleParam(i, param, parseFloat((e.target as HTMLInputElement).value))}
 								/>
-								<span class="param-value"
-									>{chain[i].params[param].toFixed(2)}{spec.unit ? ' ' + spec.unit : ''}</span
-								>
+								<span class="param-value">
+									{chain[i].params[param].toFixed(2)}{spec.unit ? ' ' + spec.unit : ''}
+								</span>
 							</label>
 						{/each}
 					</div>
