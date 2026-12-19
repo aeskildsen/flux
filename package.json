@@ -37,7 +37,7 @@
 	"devDependencies": {
 		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
-		"@playwright/test": "^1.65.2",
+		"@playwright/test": "^1.66.0",
 		"@sveltejs/adapter-auto": "^8.0.0",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.5.0",
@@ -52,7 +52,7 @@
 		"globals": "^17.15.0",
 		"lint-staged": "^17.6.3",
 		"mdsvex": "^0.12.8",
-		"playwright": "^1.65.2",
+		"playwright": "^1.66.0",
 		"prettier": "^3.10.2",
 		"prettier-plugin-svelte": "^4.2.0",
 		"simple-git-hooks": "^2.14.0",
