@@ -51,7 +51,7 @@
 		"flux-engine": "https://github.com/aeskildsen/flux-engine/releases/download/v0.99.0-flux.2/flux-engine-0.99.0-flux.2.tgz",
 		"globals": "^17.15.0",
 		"lint-staged": "^17.6.3",
-		"mdsvex": "^0.12.8",
+		"mdsvex": "^1.2.0",
 		"playwright": "^1.65.2",
 		"prettier": "^3.10.2",
 		"prettier-plugin-svelte": "^4.2.0",
