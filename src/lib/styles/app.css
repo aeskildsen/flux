@@ -198,6 +198,29 @@ a:hover {
 	line-height: var(--leading-normal);
 }
 
+/* Tables. A wide table scrolls inside its own box. */
+.prose table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+	margin: 0 0 1.2em;
+}
+
+.prose th,
+.prose td {
+	padding: var(--space-2) var(--space-4) var(--space-2) 0;
+	border-bottom: var(--border-width) solid var(--border-subtle);
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose th {
+	color: var(--text-secondary);
+	font-weight: var(--weight-semibold);
+	white-space: nowrap;
+}
+
 /* Don't double-style inline code inside a pre */
 .prose pre code {
 	background: none;
