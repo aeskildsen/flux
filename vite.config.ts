@@ -13,20 +13,19 @@ export const svelteConfig: Config = {
 		// BASE_PATH is empty or starts with a slash, for example /flux in CI.
 		base: (process.env.BASE_PATH ?? '') as '' | `/${string}`
 	},
-	preprocess: [
-		mdsvex({
-			extensions: ['.svx', '.md'],
-			highlight: {
-				highlighter: (code, lang) =>
-					lang === 'flux' ? highlightFlux(code) : `<pre><code>${escapeHtml(code)}</code></pre>`
-			}
-		})
-	],
 	extensions: ['.svelte', '.svx', '.md']
 };
 
 export default defineConfig(({ command }) => ({
-	plugins: [sveltekit(svelteConfig)],
+	plugins: [
+		mdsvex({
+			extensions: ['.svx', '.md'],
+			smart_punctuation: true,
+			highlight: (code, { lang }) =>
+				lang === 'flux' ? highlightFlux(code) : `<pre><code>${escapeHtml(code)}</code></pre>`
+		}),
+		sveltekit(svelteConfig)
+	],
 	// src/lib/engine-location.ts builds the engine URLs from the base path.
 	// The same value as paths.base in svelteConfig.
 	define: {
