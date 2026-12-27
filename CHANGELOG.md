@@ -4,6 +4,8 @@ All important changes to Flux are in this file. The format is from [Keep a Chang
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
 ### Added
 
 - `just status`: the releases, the pins and the local checkouts of md2misc, isospin, flux-engine and Flux.
@@ -11,7 +13,7 @@ All important changes to Flux are in this file. The format is from [Keep a Chang
 
 ### Changed
 
-- flux-engine 0.99.0-flux.2. Its isospin classes have the prefix `Iso`: the SynthDefs use `IsoWoodbar`.
+- Flux runs on SuperSonic 0.99.0 (flux-engine 0.99.0-flux.2). Its isospin classes have the prefix `Iso`: the SynthDefs use `IsoWoodbar`.
 - CI runs on pull requests and on `main` only.
 - CI selects the Playwright test image from `pnpm-lock.yaml`. A Playwright update needs no change to the workflow.
 
@@ -36,6 +38,7 @@ The first version with a tag.
 - The footer shows the build version, the commit and the engine version.
 - A CI container for the tests, which runs the same locally and in CI.
 
-[Unreleased]: https://github.com/aeskildsen/flux/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/aeskildsen/flux/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/aeskildsen/flux/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/aeskildsen/flux/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/aeskildsen/flux/releases/tag/v0.2.0
