@@ -22,7 +22,7 @@ Key SuperSonic concepts:
 - `pnpm test:container` runs the CI test job in the CI image. A pass there is what counts as green; run it before you hand off.
 - To run one test file: `pnpm vitest run <file>`.
 - Commit messages and pull request titles use Conventional Commits. `DEVELOPING.md` gives the types and examples.
-- `scripts/toolchain.test.ts` fails when the Playwright image tag in `.github/workflows/deploy.yml` or the Node version drifts.
+- The CI Playwright image follows `pnpm-lock.yaml` through `scripts/playwright-image.sh`. Do not put a fixed image tag in `.github/workflows/deploy.yml`; `scripts/toolchain.test.ts` fails on one, and when the Node version drifts.
 
 ## Test Architecture
 

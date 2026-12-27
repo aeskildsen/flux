@@ -136,7 +136,7 @@ pnpm test:container              # all tests, browser tests included
 
 ### The CI container
 
-`pnpm test:container` runs `scripts/ci-test.sh` in the same Playwright image as the CI test job. The script reads the image tag from `.github/workflows/deploy.yml`, so the two are always the same. `ci-test.sh` installs the pinned pnpm, compiles the SynthDefs (it installs `sclang` from the Ubuntu archive when it runs as root), then runs lint, the type-check, the server tests with coverage and the browser tests. The compile replaces the files in `static/compiled_synthdefs`. One browser test (`src/lib/supersonic/engine-synthdefs.integration.svelte.spec.ts`) loads and plays each compiled SynthDef in the flux-engine package from `node_modules`; it fails when a SynthDef uses a UGen that the engine does not have, and it is skipped when there are no compiled SynthDefs.
+`pnpm test:container` runs `scripts/ci-test.sh` in the same Playwright image as the CI test job. The image contains the browsers for one Playwright version only. `scripts/playwright-image.sh` selects the image for the Playwright version in `pnpm-lock.yaml`, and the CI workflow and `test-container.sh` both use it, so the two are always the same. `ci-test.sh` installs the pinned pnpm, compiles the SynthDefs (it installs `sclang` from the Ubuntu archive when it runs as root), then runs lint, the type-check, the server tests with coverage and the browser tests. The compile replaces the files in `static/compiled_synthdefs`. One browser test (`src/lib/supersonic/engine-synthdefs.integration.svelte.spec.ts`) loads and plays each compiled SynthDef in the flux-engine package from `node_modules`; it fails when a SynthDef uses a UGen that the engine does not have, and it is skipped when there are no compiled SynthDefs.
 
 A pass in the container is what counts as green. `pnpm test` on your machine is faster, but it uses your own Node, browser and system libraries. If the two give different results, the container is correct.
 
@@ -149,7 +149,7 @@ The script works with rootless podman, rootless Docker and rootful Docker. With 
 | `CONTAINER_ENGINE`       | `podman` if it is found, else `docker` | `docker`, or `podman --remote` to use the podman of the host from a toolbox or distrobox |
 | `FLUX_CONTAINER_NETWORK` | The default network of the engine      | `host`, if containers on the default network cannot reach the internet                   |
 
-`scripts/toolchain.test.ts` fails when the Node version or the Playwright image tag goes out of sync with the installed packages. If you update Playwright or Node, update `.node-version` and the image tag in `deploy.yml` too.
+A Playwright update needs no other change: the image follows the lockfile. `scripts/toolchain.test.ts` fails when `deploy.yml` sets a fixed image tag, or when the Node version goes out of sync with `.node-version`. If you update Node, update `.node-version` too.
 
 ## Build
 
@@ -178,10 +178,11 @@ Pull requests merge as a squash, and the squash commit gets the pull request tit
 
 ## CI and deploy
 
-`.github/workflows/deploy.yml` runs on every push to `main` and on each pull request to `main` (on the merge result). A push to another branch starts no run: open a pull request to get CI. It has three jobs:
+`.github/workflows/deploy.yml` runs on every push to `main` and on each pull request to `main` (on the merge result). A push to another branch starts no run: open a pull request to get CI. It has four jobs:
 
-1. **test** runs `scripts/ci-test.sh` in the Playwright container image.
-2. **build** runs on an `ubuntu-24.04` runner, not in a container. The runner release is pinned, because the SynthDefs are compiled with the sclang from its apt archive. This job compiles the SynthDefs and builds the app.
-3. **deploy** publishes the build to GitHub Pages. It runs only for `main`, so in a pull request it shows as skipped.
+1. **toolchain** runs `scripts/playwright-image.sh` to select the Playwright container image for the test job. A container image cannot use step outputs, but it can use the outputs of an earlier job.
+2. **test** runs `scripts/ci-test.sh` in that Playwright container image.
+3. **build** runs on an `ubuntu-24.04` runner, not in a container. The runner release is pinned, because the SynthDefs are compiled with the sclang from its apt archive. This job compiles the SynthDefs and builds the app.
+4. **deploy** publishes the build to GitHub Pages. It runs only for `main`, so in a pull request it shows as skipped.
 
 Every push to `main` deploys. A `v0.x.y` git tag marks a milestone only. Before you tag, set the same version in `package.json`, move the lines of `## [Unreleased]` in `CHANGELOG.md` to a new section `## [<x.y.z>] - <date>` with its link at the end of the file, and merge this change. `just release <x.y.z>` then makes the tag on `main`. It stops when `package.json` has another version or `CHANGELOG.md` has no section for the version.

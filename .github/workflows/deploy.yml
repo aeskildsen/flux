@@ -22,12 +22,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The image tag must equal the installed Playwright version. scripts/toolchain.test.ts
-  # checks this, and scripts/test-container.sh reads the tag from this line.
+  # Selects the Playwright container image for the test job. The image contains
+  # the browsers for one Playwright version only, so the tag comes from
+  # pnpm-lock.yaml. A container image cannot use step outputs, but it can use
+  # the outputs of a job that it needs. scripts/test-container.sh uses the same
+  # script, so a local run uses the same image as CI.
+  toolchain:
+    runs-on: ubuntu-24.04
+    outputs:
+      playwright-image: ${{ steps.image.outputs.playwright-image }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            pnpm-lock.yaml
+            scripts/playwright-image.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Select Playwright image
+        id: image
+        # A separate assignment, so that a failure of the script stops the step.
+        run: |
+          image=$(scripts/playwright-image.sh)
+          echo "playwright-image=$image" >> "$GITHUB_OUTPUT"
+
   test:
+    needs: toolchain
     runs-on: ubuntu-24.04
     container:
-      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      image: ${{ needs.toolchain.outputs.playwright-image }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7

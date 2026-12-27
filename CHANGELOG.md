@@ -13,6 +13,7 @@ All important changes to Flux are in this file. The format is from [Keep a Chang
 
 - flux-engine 0.99.0-flux.2. Its isospin classes have the prefix `Iso`: the SynthDefs use `IsoWoodbar`.
 - CI runs on pull requests and on `main` only.
+- CI selects the Playwright test image from `pnpm-lock.yaml`. A Playwright update needs no change to the workflow.
 
 ## [0.3.0] - 2026-11-14
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the CI test job locally, in the same container image as CI.
-# The image tag comes from the CI workflow, so the two cannot differ.
+# The CI workflow and this script get the image from playwright-image.sh,
+# so the two cannot differ.
 # Dependencies go to a named volume, so the node_modules folder of the
 # checkout stays as it is. A second volume keeps the pnpm store between runs.
 #
@@ -13,7 +14,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
-image=$(grep -oE 'mcr\.microsoft\.com/playwright:v[0-9.]+-noble' "$repo/.github/workflows/deploy.yml" | head -n 1)
+image=$("$repo/scripts/playwright-image.sh")
 
 if [[ -n ${CONTAINER_ENGINE:-} ]]; then
 	read -ra engine <<< "$CONTAINER_ENGINE"
