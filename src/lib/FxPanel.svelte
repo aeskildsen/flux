@@ -126,7 +126,7 @@
 
 	<div class="chain">
 		{#each slots as slot, i (slot.synthdef)}
-			<div class="slot" class:disabled={!chain[i].enabled}>
+			<div class={['slot', { disabled: !chain[i].enabled }]}>
 				<label class="slot-header">
 					<input
 						type="checkbox"

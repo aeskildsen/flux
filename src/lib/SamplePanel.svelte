@@ -188,14 +188,13 @@
 		{:else}
 			<ul class="buffer-list">
 				{#each entries as entry (entry.bufferId)}
-					<li class="buffer-entry" class:renaming={renamingId === entry.bufferId}>
+					<li class={['buffer-entry', { renaming: renamingId === entry.bufferId }]}>
 						{#if renamingId === entry.bufferId}
 							<!-- Inline rename mode -->
 							<div class="rename-row">
 								<span class="sigil">&#92;</span>
 								<input
-									class="rename-input"
-									class:invalid={!draftValid}
+									class={['rename-input', { invalid: !draftValid }]}
 									type="text"
 									bind:value={draftName}
 									onkeydown={handleRenameKeyDown}
@@ -253,7 +252,7 @@
 		{/if}
 
 		<!-- Add button -->
-		<label class="add-label" class:loading={isLoading} title="Add audio files">
+		<label class={['add-label', { loading: isLoading }]} title="Add audio files">
 			<input
 				type="file"
 				accept="audio/*,.wav,.aiff,.flac,.ogg,.mp3"

@@ -580,9 +580,10 @@
 		<button onclick={handleStop} disabled={!serverState.booted}>stop</button>
 
 		<div
-			class="status"
-			class:ok={serverState.statusKind === 'ok'}
-			class:error={serverState.statusKind === 'error'}
+			class={[
+				'status',
+				{ ok: serverState.statusKind === 'ok', error: serverState.statusKind === 'error' }
+			]}
 		>
 			{serverState.status}
 		</div>

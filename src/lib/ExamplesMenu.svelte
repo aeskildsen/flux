@@ -28,7 +28,7 @@
 
 <svelte:window onkeydown={handleKeyDown} />
 
-<div class="examples-menu" class:open>
+<div class={['examples-menu', { open }]}>
 	<button class="toggle-btn" onclick={toggle} aria-haspopup="menu" aria-expanded={open}>
 		examples ▾
 	</button>

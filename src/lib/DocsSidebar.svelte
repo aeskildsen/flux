@@ -24,7 +24,7 @@
 	<ul>
 		{#each sections as section (section.id)}
 			<li>
-				<a href={resolve(section.href)} class:active={active === section.id}>
+				<a href={resolve(section.href)} class={{ active: active === section.id }}>
 					{section.label}
 				</a>
 			</li>
