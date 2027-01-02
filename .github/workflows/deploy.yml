@@ -12,8 +12,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One group for each ref: a new push cancels the older run of the same pull
 # request or of main only. A pull request run does not cancel a deploy from main.
@@ -105,6 +103,9 @@ jobs:
           path: build
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-24.04
     if: github.ref == 'refs/heads/main'
